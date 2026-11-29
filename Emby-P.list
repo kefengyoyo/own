@@ -3,7 +3,7 @@
 # UPDATED: 2026-11-28 05:55:10
 # DOMAIN: 49
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 62
+# DOMAIN-SUFFIX: 61
 # PROCESS-NAME: 0
 # IP-CIDR: 4
 # TOTAL: 116
@@ -70,8 +70,6 @@ DOMAIN,mini.cr18.eu.org
 # 流媒体Pilipili服务器
 DOMAIN-SUFFIX,pilipili.club
 DOMAIN-SUFFIX,pilipiliultra.com
-# 流媒体polo服务器
-DOMAIN-SUFFIX,poloco.org
 # 流媒体CC服务器
 DOMAIN-SUFFIX,coemn.com
 DOMAIN-SUFFIX,embycc.link
