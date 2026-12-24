@@ -1,0 +1,15 @@
+#!name = TG跳转
+#!desc = 将 t.me / telegram.me 链接重定向到你选的 Telegram 客户端
+#!author = panda𝕏（原 Egern 模块，QX 版由 Muse 转换）
+#!update = 2026-12-12
+
+# 客户端选择：改下面规则里的 argument=CLIENT=xxx
+# 可选：Telegram（默认，不跳转）/ Nagram / Swiftgram / Turrit / iMe / Nicegram / Lingogram / Regram
+# 使用：
+#   1. 把 TgRedirect-qx.js 放到手机「文件」→ On My iPhone → Quantumult X → Scripts
+#   2. 把本文件导入 QX（重写 → 引用 → 添加本地文件，或粘贴到代码片段里）
+# 注意：需开启 MITM 并信任 QX 证书，t.me 才能被重写
+
+^https?://(t\.me|telegram\.me)/.+ url script-echo-response https://raw.githubusercontent.com/kefengyoyo/own/refs/heads/main/QuantumultX/TgRedirect.js, tag=TG跳转, argument=CLIENT=Telegram
+
+hostname = t.me, telegram.me
