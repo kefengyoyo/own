@@ -16,12 +16,12 @@
 //     - http_request:
 //         name: "Simkl 捕获 Cookie"
 //         match: "^https://simkl\\.com/"
-//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/simkl_visit_egern.js"
+//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/egern/simkl_visit_egern.js"
 //         timeout: 10
 //     - schedule:
 //         name: "Simkl 定时访问"
 //         cron: "0 8 * * *"
-//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/simkl_visit_egern.js"
+//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/egern/simkl_visit_egern.js"
 //         timeout: 30
 // 注意：Egern 的存储与 Loon/QX 不互通，三个端各存各的 Cookie，
 // 切到 Egern 后要先用已登录 Simkl 的 Safari 打开一次 simkl.com 重新抓。

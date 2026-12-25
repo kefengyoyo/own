@@ -19,12 +19,12 @@
 //     - http_request:
 //         name: "V2EX 捕获 Cookie"
 //         match: "^https://(edge|www)\\.v2ex\\.com/(mission|member)"
-//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/V2EX-签到-egern.js"
+//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/egern/v2ex.js"
 //         timeout: 10
 //     - schedule:
 //         name: "V2EX 签到"
 //         cron: "10 0 * * *"
-//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/V2EX-签到-egern.js"
+//         script_url: "https://raw.githubusercontent.com/kefengyoyo/own/main/egern/v2ex.js"
 //         timeout: 30
 // 注意：Egern 的存储与 Loon/QX 不互通，三个端各存各的 Cookie，
 // 切到 Egern 后要先用已登录的 Safari 打开一次 https://edge.v2ex.com/mission/daily 重新抓。
