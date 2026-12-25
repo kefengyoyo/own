@@ -1,38 +1,24 @@
 # NAME: Emby
 # AUTHOR: KEFENG
-# UPDATED: 2026-12-22 23:41:36
-# DOMAIN: 10
+# UPDATED: 2026-12-26 03:21:25
+# DOMAIN: 4
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 5
+# DOMAIN-SUFFIX: 3
 # PROCESS-NAME: 0
-# IP-CIDR: 1
-# TOTAL: 16
+# IP-CIDR: 0
+# TOTAL: 7
 
-# MICU
-DOMAIN-SUFFIX,micu.hk
-# saodu
-DOMAIN-SUFFIX,saodu.asia
 # nya media
 DOMAIN,ap-cn01.emby.bangumi.ca
-DOMAIN,ap-cn02.emby.bangumi.ca
-# embydada
-DOMAIN-SUFFIX,101514.xyz
-# 二次元
-DOMAIN,default.cdn.bgp.yt
-DOMAIN,ct.cdn.bgp.yt
 # Mirai推流
-DOMAIN,mi2.miraiemby.com
-DOMAIN,mi3.miraiemby.com
 DOMAIN,stream-1.miraiemby.com
 # 二楼
 DOMAIN,emby.huangmin.cc.cd
-DOMAIN,emby2.huangmin.cc.cd
-DOMAIN,2l.585820.xyz
 # 流媒体polo服务器
 DOMAIN-SUFFIX,poloco.org
-# AlphaTV
-IP-CIDR,43.139.184.65/32,no-resolve
-
-# CC Play（自有服）
+# MICU
+DOMAIN-SUFFIX,micu.hk
+# CC Play
 DOMAIN-SUFFIX,ccemby.eu.org
+# 2026-12-26 QX 复核新增（今晚命中，香港 DIRECT）
 DOMAIN,emby.taotu.ink
