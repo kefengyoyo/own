@@ -35,3 +35,4 @@ IP-CIDR,43.139.184.65/32,no-resolve
 
 # CC Play（自有服）
 DOMAIN-SUFFIX,ccemby.eu.org
+DOMAIN,emby.taotu.ink
