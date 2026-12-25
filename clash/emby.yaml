@@ -1,128 +1,62 @@
 # NAME: Emby-P
 # AUTHOR: KEFENG
-# UPDATED: 2026-12-23 00:12:16
-# DOMAIN: 49
-# DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 69
+# UPDATED: 2026-12-26 03:32:52
+# DOMAIN: 23
+# DOMAIN-KEYWORD: 0
+# DOMAIN-SUFFIX: 36
 # PROCESS-NAME: 0
-# IP-CIDR: 4
-# TOTAL: 123
+# IP-CIDR: 0
+# TOTAL: 59
 payload:
   - DOMAIN-SUFFIX,emby.wtf
   - DOMAIN-SUFFIX,embyplus.org
-  - DOMAIN-SUFFIX,9191001.xyz
   - DOMAIN-SUFFIX,nebula-media.org
-  - DOMAIN,emby.as174.de
-  - DOMAIN,cf.bili.rip
   - DOMAIN,hxd.as174.de
   - DOMAIN-SUFFIX,hxdemby.com
-  - DOMAIN,kessoku-bando.biliblili.uk
-  - DOMAIN,streaming.biliblili.uk
   - DOMAIN-SUFFIX,mobaiemby.site
   - DOMAIN,lite.saturdayent.top
   - DOMAIN-SUFFIX,embymv.cc
-  - IP-CIDR,193.123.232.141/32
-  - DOMAIN-SUFFIX,lyrebirdemby.com
-  - IP-CIDR,188.172.228.65/32
   - DOMAIN-SUFFIX,younoyes.com
-  - DOMAIN-SUFFIX,xxxh.de
-  - IP-CIDR,157.180.0.157/32
-  - DOMAIN-SUFFIX,paoluma.de
-  - DOMAIN-SUFFIX,785858.xyz
-  - DOMAIN-SUFFIX,diaojinping.de
   - DOMAIN-SUFFIX,emby.heisi.org
-  - DOMAIN,emby666.alien666.de5.net
-  - DOMAIN,fyms.alien666.de5.net
-  - DOMAIN-SUFFIX,staryuki.me
-  - DOMAIN-SUFFIX,mebimmer.de
   - DOMAIN-SUFFIX,emos.best
-  - DOMAIN-SUFFIX,yunti.online
-  - DOMAIN,playz.mjji.de
   - DOMAIN-SUFFIX,hohai.eu.org
-  - DOMAIN,mini.jmsuper.com
   - DOMAIN,mini.cr18.eu.org
-  - DOMAIN-SUFFIX,pilipili.club
-  - DOMAIN-SUFFIX,pilipiliultra.com
   - DOMAIN-SUFFIX,gaydnow.com
-  - DOMAIN-SUFFIX,coemn.com
-  - DOMAIN-SUFFIX,embycc.link
-  - DOMAIN-SUFFIX,mjjemby.org
-  - DOMAIN-SUFFIX,mcjoker.xyz
   - DOMAIN,emby.shufu.club
   - DOMAIN-SUFFIX,xmsl.org
-  - DOMAIN-SUFFIX,emby.moe
   - DOMAIN-SUFFIX,viclub.top
-  - DOMAIN-SUFFIX,loseremby.org
-  - IP-CIDR,152.70.233.134/32,no-resolve
   - DOMAIN-SUFFIX,imetyou.top
   - DOMAIN,emby.bangumi.ca
-  - DOMAIN-SUFFIX,am.sb
-  - DOMAIN-SUFFIX,ntrrr.top
   - DOMAIN-SUFFIX,feiyue.lol
   - DOMAIN,music.mefun.org
-  - DOMAIN-SUFFIX,nanflix.net
-  - DOMAIN-SUFFIX,aliz.work
-  - DOMAIN,sj.viclub.top
   - DOMAIN-SUFFIX,204cloud.com
   - DOMAIN-SUFFIX,sfcj.org
   - DOMAIN,media.emby.pro
-  - DOMAIN-SUFFIX,doven.tv
   - DOMAIN-SUFFIX,wenjian.de
-  - DOMAIN,18nsqx-my.sharepoint.com
-  - DOMAIN,emusica.91bp.us.kg
   - DOMAIN,emby.my
-  - DOMAIN-SUFFIX,876645.xyz
-  - DOMAIN-KEYWORD,speedtest-babybus
+  - DOMAIN-SUFFIX,louyumingdeshizhu.com
   - DOMAIN-SUFFIX,nijigem.by
-  - DOMAIN,cu.cdn.bgp.yt
-  - DOMAIN-SUFFIX,6666456.xyz
   - DOMAIN-SUFFIX,meowfly.de
-  - DOMAIN-SUFFIX,nubebelle.cn
   - DOMAIN-SUFFIX,nangua.de
-  - DOMAIN-SUFFIX,tufei.de
-  - DOMAIN-SUFFIX,xrbzy.xyz
   - DOMAIN-SUFFIX,28.al
   - DOMAIN-SUFFIX,285286.xyz
-  - DOMAIN-SUFFIX,liminalnet.com
-  - DOMAIN-SUFFIX,empn.mom
   - DOMAIN-SUFFIX,okemby.org
-  - DOMAIN,emby.ichinosekotomi.com
-  - DOMAIN-SUFFIX,rochub.xyz
   - DOMAIN,nay.007.us.kg
-  - DOMAIN-SUFFIX,23333334.xyz
-  - DOMAIN,114514.fuckme.pushgoodcloud.com
-  - DOMAIN,genshen.mihoyo.bbroot.com
   - DOMAIN,nsfw.oceancloud.asia
-  - DOMAIN,hgemby.qzz.io
-  - DOMAIN,my.microsoftpersonalcontent.com
-  - DOMAIN,faemby.vip
   - DOMAIN,mi.miraiemby.com
   - DOMAIN,wp.lyezi.cc
   - DOMAIN-SUFFIX,ciallo.party
-  - DOMAIN-SUFFIX,chilledmelon.com
-  - DOMAIN,emby.vincent253.us.ci
-  - DOMAIN,stjps.sttss.de
   - DOMAIN,st.sttss.de
-  - DOMAIN,emby.fastcdn.dpdns.org
   - DOMAIN-SUFFIX,zzm.li
   - DOMAIN-SUFFIX,ftp2.eu.org
   - DOMAIN-SUFFIX,covh.eu.org
   - DOMAIN-SUFFIX,111449.xyz
-  - DOMAIN,chi.us.ci
-  - DOMAIN,ccdv.cc.cd
   - DOMAIN,cflocal.xxlb.net
-  - DOMAIN,lt1.carryz.net
-  - DOMAIN-SUFFIX,feimu.tv
   - DOMAIN,yuchu.tv
-  - DOMAIN,emby.teawaya.com
   - DOMAIN-SUFFIX,yykx.top
-  - DOMAIN-SUFFIX,lily.lat
-  - DOMAIN-SUFFIX,inemby.us.ci
-  - DOMAIN,8kq33oxvkher.niubi.us.kg
   - DOMAIN,ltx.niubi.us.kg
   - DOMAIN-SUFFIX,r2.cloudflarestorage.com
   - DOMAIN,hehuan.riroro.com
-  - DOMAIN,fmao.eu.org
   - DOMAIN,lite.cn2gias.uk
   - DOMAIN-SUFFIX,chapanda.site
   - DOMAIN-SUFFIX,vegatela.com
@@ -131,4 +65,5 @@ payload:
   - DOMAIN,us.aemby.de
   - DOMAIN-SUFFIX,eplayerx.com
   - DOMAIN,danmu.kongcheng666.dpdns.org
-  - DOMAIN-SUFFIX,louyumingdeshizhu.com
+  - DOMAIN-SUFFIX,5671234.xyz
+  - DOMAIN,goemby.etflix.lol
