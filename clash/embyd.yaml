@@ -1,26 +1,17 @@
 # NAME: Emby-D
 # AUTHOR: KEFENG
-# UPDATED: 2026-12-23 00:08:24
-# DOMAIN: 10
+# UPDATED: 2026-12-26 03:32:52
+# DOMAIN: 4
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 5
+# DOMAIN-SUFFIX: 3
 # PROCESS-NAME: 0
-# IP-CIDR: 1
-# TOTAL: 16
+# IP-CIDR: 0
+# TOTAL: 7
 payload:
-  - DOMAIN-SUFFIX,micu.hk
-  - DOMAIN-SUFFIX,saodu.asia
   - DOMAIN,ap-cn01.emby.bangumi.ca
-  - DOMAIN,ap-cn02.emby.bangumi.ca
-  - DOMAIN-SUFFIX,101514.xyz
-  - DOMAIN,default.cdn.bgp.yt
-  - DOMAIN,ct.cdn.bgp.yt
-  - DOMAIN,mi2.miraiemby.com
-  - DOMAIN,mi3.miraiemby.com
   - DOMAIN,stream-1.miraiemby.com
   - DOMAIN,emby.huangmin.cc.cd
-  - DOMAIN,emby2.huangmin.cc.cd
-  - DOMAIN,2l.585820.xyz
   - DOMAIN-SUFFIX,poloco.org
-  - IP-CIDR,43.139.184.65/32,no-resolve
   - DOMAIN-SUFFIX,ccemby.eu.org
+  - DOMAIN,emby.taotu.ink
+  - DOMAIN-SUFFIX,micu.hk
