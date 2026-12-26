@@ -1,10 +1,12 @@
 # AdBlock - 自抓包广告规则
 # 来源：得力e+ 抓包（2026-11-23）+ QX 补充规则（2026-12-26）
 # 更新：2026-12-26
-# 说明：15 个广告/追踪域名，全部整 suffix 拦截。
+# 说明：17 个广告/追踪域名，全部整 suffix 拦截。
 #   beacon-ad.ztgame.com / open.laiyagushi.com / inner.hzzfcm.com 只拦该子域及以下，
 #   不碰 ztgame.com / laiyagushi.com / hzzfcm.com 主域。
 #   得力e+ 自家后端 delicload.com 不在名单里，不受影响。
+#   2026-12-26 新增：1rtb.net（QX 抓包发现，SDK 实际用 .net 而非名单里的 1rtb.com）、
+#   66mobi.com（QX 抓包发现新广告源，sdk-track.66mobi.com / tencent-ssp.66mobi.com）。
 # 用法：QX [filter_remote] 引用 raw 链接，force-policy=reject
 #   https://raw.githubusercontent.com/kefengyoyo/own/main/QuantumultX/AdBlock.list
 HOST-SUFFIX,fancydsp.com,REJECT
@@ -22,3 +24,5 @@ HOST-SUFFIX,adbiding.cn,REJECT
 HOST-SUFFIX,buluken.com,REJECT
 HOST-SUFFIX,open.laiyagushi.com,REJECT
 HOST-SUFFIX,inner.hzzfcm.com,REJECT
+HOST-SUFFIX,1rtb.net,REJECT
+HOST-SUFFIX,66mobi.com,REJECT
