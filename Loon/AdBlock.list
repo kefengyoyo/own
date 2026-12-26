@@ -1,0 +1,24 @@
+# AdBlock - 自抓包广告规则
+# 来源：得力e+ 抓包（2026-11-23）+ QX 补充规则（2026-12-26）
+# 更新：2026-12-26
+# 说明：15 个广告/追踪域名，全部整 suffix 拦截。
+#   beacon-ad.ztgame.com / open.laiyagushi.com / inner.hzzfcm.com 只拦该子域及以下，
+#   不碰 ztgame.com / laiyagushi.com / hzzfcm.com 主域。
+#   得力e+ 自家后端 delicload.com 不在名单里，不受影响。
+# 用法：Loon [Remote Rule] 引用 raw 链接，policy=REJECT
+#   https://raw.githubusercontent.com/kefengyoyo/own/main/Loon/AdBlock.list
+DOMAIN-SUFFIX,fancydsp.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,1rtb.com,REJECT
+DOMAIN-SUFFIX,tapseek.cn,REJECT
+DOMAIN-SUFFIX,yiweiads.cn,REJECT
+DOMAIN-SUFFIX,yuanchuanmob.com,REJECT
+DOMAIN-SUFFIX,xunruns.com,REJECT
+DOMAIN-SUFFIX,beacon-ad.ztgame.com,REJECT
+DOMAIN-SUFFIX,adbiding.cn,REJECT
+DOMAIN-SUFFIX,buluken.com,REJECT
+DOMAIN-SUFFIX,open.laiyagushi.com,REJECT
+DOMAIN-SUFFIX,inner.hzzfcm.com,REJECT

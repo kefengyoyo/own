@@ -1,0 +1,27 @@
+# NAME: AdBlock-Custom
+# AUTHOR: feng（自抓包）
+# REPO: https://github.com/kefengyoyo/own
+# UPDATED: 2026-12-26
+# 来源：得力e+ 抓包（2026-11-23）+ QX 补充规则（2026-12-26）
+# 说明：15 个广告/追踪域名，全部整 suffix 拦截。
+#   beacon-ad.ztgame.com / open.laiyagushi.com / inner.hzzfcm.com 只拦该子域及以下，
+#   不碰 ztgame.com / laiyagushi.com / hzzfcm.com 主域。
+#   得力e+ 自家后端 delicload.com 不在名单里，不受影响。
+# 用法：Egern 配置里用 proxy_rule_set 引用 raw 链接，value 设 REJECT
+#   https://raw.githubusercontent.com/kefengyoyo/own/main/egern/AdBlock.yaml
+domain_suffix_set:
+  - fancydsp.com
+  - gdtimg.com
+  - ugdtimg.com
+  - gdt.qq.com
+  - adkwai.com
+  - 1rtb.com
+  - tapseek.cn
+  - yiweiads.cn
+  - yuanchuanmob.com
+  - xunruns.com
+  - beacon-ad.ztgame.com
+  - adbiding.cn
+  - buluken.com
+  - open.laiyagushi.com
+  - inner.hzzfcm.com
