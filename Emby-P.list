@@ -1,12 +1,12 @@
 # NAME: Emby-P
 # AUTHOR: KEFENG
-# UPDATED: 2026-12-26 03:21:25
+# UPDATED: 2026-12-27 10:36:49
 # DOMAIN: 23
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 36
+# DOMAIN-SUFFIX: 37
 # PROCESS-NAME: 0
 # IP-CIDR: 0
-# TOTAL: 59
+# TOTAL: 60
 
 # 终点站
 DOMAIN-SUFFIX,emby.wtf
@@ -110,3 +110,5 @@ DOMAIN-SUFFIX,eplayerx.com
 DOMAIN,danmu.kongcheng666.dpdns.org
 DOMAIN-SUFFIX,5671234.xyz
 DOMAIN,goemby.etflix.lol
+# thxnk.cc
+DOMAIN-SUFFIX,thxnk.cc
