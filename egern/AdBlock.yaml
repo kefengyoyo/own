@@ -1,31 +1,69 @@
 # NAME: AdBlock-Custom
+
 # AUTHOR: feng（自抓包）
+
 # REPO: https://github.com/kefengyoyo/own
-# UPDATED: 2026-12-26
+
+# UPDATED: 2026-12-28
+
 # 来源：得力e+ 抓包（2026-11-23）+ QX 补充规则（2026-12-26）
-# 说明：17 个广告/追踪域名，全部整 suffix 拦截。
+
+# 说明：19 个广告/追踪域名，全部整 suffix 拦截。
+
 #   beacon-ad.ztgame.com / open.laiyagushi.com / inner.hzzfcm.com 只拦该子域及以下，
+
 #   不碰 ztgame.com / laiyagushi.com / hzzfcm.com 主域。
+
 #   得力e+ 自家后端 delicload.com 不在名单里，不受影响。
+
 #   2026-12-26 新增：1rtb.net（QX 抓包发现，SDK 实际用 .net 而非名单里的 1rtb.com）、
+
 #   66mobi.com（QX 抓包发现新广告源，sdk-track.66mobi.com / tencent-ssp.66mobi.com）。
+
+#   2026-12-28 新增：adn-plus.com.cn（QX 抓包发现新广告源，ad-api/adx-track/ssp-track）、
+
+#   shanghailingye.cn（QX 抓包发现新广告源，api/sdk-adx）。
+
 # 用法：Egern 配置里用 proxy_rule_set 引用 raw 链接，value 设 REJECT
+
 #   https://raw.githubusercontent.com/kefengyoyo/own/main/egern/AdBlock.yaml
+
 domain_suffix_set:
+
   - fancydsp.com
+
   - gdtimg.com
+
   - ugdtimg.com
+
   - gdt.qq.com
+
   - adkwai.com
+
   - 1rtb.com
+
   - tapseek.cn
+
   - yiweiads.cn
+
   - yuanchuanmob.com
+
   - xunruns.com
+
   - beacon-ad.ztgame.com
+
   - adbiding.cn
+
   - buluken.com
+
   - open.laiyagushi.com
+
   - inner.hzzfcm.com
+
   - 1rtb.net
+
   - 66mobi.com
+
+  - adn-plus.com.cn
+
+  - shanghailingye.cn
