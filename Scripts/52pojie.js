@@ -4,7 +4,7 @@
  * @update 20260610
  * @version 1.1.5
  * @fix 2027-01-01: case 0xa 增加守卫——原版对未匹配到的登录用户链接直接解构 null 而抛错，现改为明确报错
- * @fix 2027-01-01: showcredit 首个请求撞 WAF 验证页时无解构守卫可走——现检测到 WAF 直接在 showcredit 步算 verifyBody 并 POST /waf_zw_verify 后重试（仅一次）；守卫报错附页面片段便于定位
+ * @fix 2027-01-01: showcredit 首个请求撞 WAF 验证页时无解构守卫可走——现检测到 WAF 直接在 showcredit 步算 verifyBody 并 POST /waf_zw_verify 后重试（仅一次）；守卫报错附页面片段便于定位！
  ******************************************
 脚本声明:
 1. 本脚本仅用于学习研究，禁止用于商业用途
