@@ -1,6 +1,6 @@
 /******************************
  * NodeSeek Loon Script
- * Egern NodeSeek v1.1.2 -> Loon Script v2.3
+ * Egern NodeSeek v1.1.2 -> Loon Script v2.4
  * v2.1 修复风控 403：
  *  - 不再发送 refract-key / refract-sign（抓包得到的签名是单次/短时效的，
  *    次日复用会被服务端判定为异常；实测不带这两个头也能正常签到）
@@ -24,6 +24,12 @@
  *  - 使用 HTTP/2（alpn: h2，需 Loon build 715+）
  *  - 新增可选参数 NODE：指定签到请求使用的节点 / 策略组
  *  - 抓取时忽略非 200 页面（如 Cloudflare 挑战页），避免覆盖好的 Cookie
+ * v2.4（2027-01-01）：
+ *  - 修 QX 定时任务每天 09:01 报错：$argument 在 QX 无参数任务里未定义，
+ *    裸引用直接抛 "Can't find variable: $argument"；改成 typeof 守卫，
+ *    与文件里 $notification / $done / $request 的写法一致
+ *  - 注意：QX 与 Loon 的存储各存各的，QX 任务即使修好，读到的也是 QX
+ *    自己的存储；若没在 QX 里抓过 Cookie，会报"缺少请求头"
  ******************************/
 
 const SCRIPT_NAME = "NodeSeek🎉";
@@ -47,7 +53,7 @@ function notify(subtitle, body) {
 }
 
 function argObject() {
-  if ($argument && typeof $argument === "object") return $argument;
+  if (typeof $argument !== "undefined" && $argument && typeof $argument === "object") return $argument;
   return {};
 }
 
