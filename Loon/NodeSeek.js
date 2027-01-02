@@ -1,6 +1,6 @@
 /******************************
  * NodeSeek Loon Script
- * Egern NodeSeek v1.1.2 -> Loon Script v2.5
+ * Egern NodeSeek v1.1.2 -> Loon Script v2.6
  * v2.1 修复风控 403：
  *  - 不再发送 refract-key / refract-sign（抓包得到的签名是单次/短时效的，
  *    次日复用会被服务端判定为异常；实测不带这两个头也能正常签到）
@@ -38,6 +38,13 @@
  *    $httpClient 用它，没有就用 QX 的 $task.fetch（Promise 转回调，补
  *    method: POST）；只修存储的话，下一步会在 $httpClient 处崩
  *  - 通知兼容：QX 没有 $notification.post，有全局 $notify，补一个 fallback
+ * v2.6（2027-01-02）：
+ *  - 修 QX 仍报“缺少请求头”：QX 里的抓包规则用的是另一份脚本
+ *    （ZenmoFeiShi Nodeseek_NsCheckin.js），它把请求头存在 $prefs 的
+ *    NS_NodeseekHeaders，而本脚本只读 nodeseek_headers——两边 key
+ *    对不上，抓到的 Cookie 永远读不到。存储兼容层在 QX 下读不到
+ *    自家 key 时，fallback 读 NS_NodeseekHeaders；写仍走自家 key，
+ *    Loon 行为不变
  ******************************/
 
 const SCRIPT_NAME = "NodeSeek🎉";
@@ -78,7 +85,16 @@ const store = (function () {
   }
   if (typeof $prefs !== "undefined" && $prefs) {
     return {
-      read: function (key) { try { return $prefs.valueForKey(key); } catch (e) { return null; } },
+      read: function (key) {
+        try {
+          var v = $prefs.valueForKey(key);
+          if (v) return v;
+          // QX 里的抓包规则是另一份脚本（ZenmoFeiShi Nodeseek_NsCheckin.js），
+          // 它把请求头存在 NS_NodeseekHeaders；自家 key 为空时 fallback 读它
+          if (key === STORE_KEY) return $prefs.valueForKey("NS_NodeseekHeaders") || null;
+          return null;
+        } catch (e) { return null; }
+      },
       write: function (value, key) { try { $prefs.setValueForKey(value, key); return true; } catch (e) { return false; } }
     };
   }
