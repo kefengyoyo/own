@@ -1,6 +1,6 @@
 /******************************
  * NodeSeek Loon Script
- * Egern NodeSeek v1.1.2 -> Loon Script v2.4
+ * Egern NodeSeek v1.1.2 -> Loon Script v2.5
  * v2.1 修复风控 403：
  *  - 不再发送 refract-key / refract-sign（抓包得到的签名是单次/短时效的，
  *    次日复用会被服务端判定为异常；实测不带这两个头也能正常签到）
@@ -30,6 +30,14 @@
  *    与文件里 $notification / $done / $request 的写法一致
  *  - 注意：QX 与 Loon 的存储各存各的，QX 任务即使修好，读到的也是 QX
  *    自己的存储；若没在 QX 里抓过 Cookie，会报"缺少请求头"
+ * v2.5（2027-01-02）：
+ *  - 修 QX 定时任务 09:01 报错：$persistentStore 是 Loon/Surge 的存储接口，
+ *    QX 没有，改成存储兼容层——有 $persistentStore 用它，没有就映射到 QX
+ *    的 $prefs（valueForKey / setValueForKey），Loon 行为不变
+ *  - 同类问题一并修：$httpClient 在 QX 也不存在，改成请求兼容层——有
+ *    $httpClient 用它，没有就用 QX 的 $task.fetch（Promise 转回调，补
+ *    method: POST）；只修存储的话，下一步会在 $httpClient 处崩
+ *  - 通知兼容：QX 没有 $notification.post，有全局 $notify，补一个 fallback
  ******************************/
 
 const SCRIPT_NAME = "NodeSeek🎉";
@@ -49,12 +57,51 @@ function notify(subtitle, body) {
   log(subtitle + ": " + body);
   if (typeof $notification !== "undefined" && $notification.post) {
     $notification.post(SCRIPT_NAME, subtitle, body);
+  } else if (typeof $notify === "function") {
+    $notify(SCRIPT_NAME, subtitle, body);
   }
 }
 
 function argObject() {
   if (typeof $argument !== "undefined" && $argument && typeof $argument === "object") return $argument;
   return {};
+}
+
+// 存储兼容：Loon/Surge 用 $persistentStore，QX 用 $prefs；
+// 都没有时读返回 null、写返回 false（走“缺少请求头”分支，不崩）
+const store = (function () {
+  if (typeof $persistentStore !== "undefined" && $persistentStore) {
+    return {
+      read: function (key) { return $persistentStore.read(key); },
+      write: function (value, key) { return $persistentStore.write(value, key); }
+    };
+  }
+  if (typeof $prefs !== "undefined" && $prefs) {
+    return {
+      read: function (key) { try { return $prefs.valueForKey(key); } catch (e) { return null; } },
+      write: function (value, key) { try { $prefs.setValueForKey(value, key); return true; } catch (e) { return false; } }
+    };
+  }
+  return { read: function () { return null; }, write: function () { return false; } };
+})();
+
+// 请求兼容：Loon/Surge 用 $httpClient.post(req, cb)，QX 用 $task.fetch(req)（Promise）
+// QX 的 fetch 需要显式 method，且不认 Loon 的 timeout / alpn / node 字段
+function httpPost(request, callback) {
+  if (typeof $httpClient !== "undefined" && $httpClient && $httpClient.post) {
+    $httpClient.post(request, callback);
+    return;
+  }
+  if (typeof $task !== "undefined" && $task && $task.fetch) {
+    $task.fetch({ url: request.url, method: "POST", headers: request.headers, body: request.body }).then(
+      function (resp) {
+        callback(null, { status: resp.statusCode || resp.status, headers: resp.headers || {} }, resp.body);
+      },
+      function (err) { callback(err, null, null); }
+    );
+    return;
+  }
+  callback(new Error("no http client"), null, null);
 }
 
 function trueValue(value) {
@@ -133,7 +180,7 @@ function captureHeaders() {
   }
   log("Cookie 已保存，含 cf_clearance=" + (cookie.indexOf("cf_clearance=") !== -1 ? "是" : "否"));
 
-  const ok = $persistentStore.write(JSON.stringify(saved), STORE_KEY);
+  const ok = store.write(JSON.stringify(saved), STORE_KEY);
 
   if (!ok) {
     notify("保存失败", "无法保存 NodeSeek 请求头");
@@ -152,7 +199,7 @@ function checkIn() {
 
   log("开始执行签到任务（" + (fixed ? "固定鸡腿" : "随机鸡腿") + "）");
 
-  const raw = $persistentStore.read(STORE_KEY);
+  const raw = store.read(STORE_KEY);
 
   if (!raw) {
     notify("缺少请求头", "请先打开 Cookie 捕获并访问 NodeSeek 个人页面");
@@ -187,7 +234,7 @@ function checkIn() {
   if (node) request.node = node;
   log("出口: " + (node || "按分流规则") + "，cf_clearance=" + (cookie.indexOf("cf_clearance=") !== -1 ? "有" : "无"));
 
-  $httpClient.post(request, function(error, response, data) {
+  httpPost(request, function(error, response, data) {
 
     if (error) {
       const hasCf = cookie.indexOf("cf_clearance=") !== -1;
